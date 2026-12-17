@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Build files
+dist/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Java build files
+target/
+
+# VS Code settings
+.vscode/
