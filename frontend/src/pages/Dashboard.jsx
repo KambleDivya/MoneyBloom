@@ -1,4 +1,5 @@
 import { Link, NavLink, useLocation } from 'react-router-dom'
+import Calculators from './Calculators.jsx'
 import './Dashboard.css'
 
 const navigation = [
@@ -9,6 +10,7 @@ const navigation = [
   { label: 'Investments', path: '/dashboard/investments' },
   { label: 'Financial Learning', path: '/dashboard/learning' },
   { label: 'Reports', path: '/dashboard/reports' },
+  { label: 'Calculators', path: '/dashboard/calculators' },
 ]
 
 const transactions = [
@@ -244,8 +246,21 @@ function SectionDetail({ section }) {
 export default function Dashboard() {
   const { pathname } = useLocation()
   const section = pathname.replace(/\/$/, '').split('/')[2]
+  if (section === 'calculators') {
+    return <DashboardCalculatorArea pathname={pathname} />
+  }
   return <div className="dashboard-shell">
     <DashboardHeader />
     <main className="dashboard-main">{section ? <SectionDetail section={section} /> : <DashboardHome />}</main>
+  </div>
+}
+
+function DashboardCalculatorArea({ pathname }) {
+  const calculatorId = pathname.replace(/\/$/, '').split('/')[3]
+  return <div className="dashboard-shell">
+    <DashboardHeader />
+    <main className="dashboard-main calculator-dashboard-main">
+      <Calculators calculatorId={calculatorId} />
+    </main>
   </div>
 }
